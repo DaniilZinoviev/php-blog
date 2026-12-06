@@ -1,0 +1,34 @@
+CREATE TABLE categories (
+  category_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  slug VARCHAR(255) NOT NULL UNIQUE,
+  description VARCHAR(255)
+)
+ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE posts (
+  post_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  slug VARCHAR(255) NOT NULL UNIQUE,
+  image VARCHAR(255),
+  description TEXT NOT NULL,
+  content MEDIUMTEXT NOT NULL,
+  views INT UNSIGNED NOT NULL DEFAULT 0,
+  published_at DATETIME NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+)
+ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE post_category (
+  post_id INT UNSIGNED NOT NULL,
+  category_id INT UNSIGNED NOT NULL,
+  CONSTRAINT post_category_post_id_fk FOREIGN KEY (post_id) REFERENCES posts (post_id) ON DELETE CASCADE,
+  CONSTRAINT post_category_category_id_fk FOREIGN KEY (category_id) REFERENCES categories (category_id) ON DELETE CASCADE
+)
+ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;

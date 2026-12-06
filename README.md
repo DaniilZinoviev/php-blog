@@ -10,3 +10,6 @@
 
 Для остановки контейнера, следует запустить:
 - `docker compose down -v`
+
+Для добавления данных для предпросмотра:
+- `docker compose exec php php bin/seed.php`
