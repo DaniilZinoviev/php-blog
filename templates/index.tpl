@@ -11,11 +11,11 @@
   <main>
     <h1>{$title}</h1>
     <hr />
-    {foreach $categories as $category}
-      <h2>{$category.name}</h2>
+    {foreach $blocks as $block}
+      <h2>#{$block.category.name}</h2>
 
       <div>
-        {foreach $posts as $post}
+        {foreach $block.posts as $post}
         <article>
           <h3>{$post.name}</h3>
 
