@@ -1,0 +1,9 @@
+{
+  "name": "DaniilZinoviev/php-blog",
+  "require": {
+    "smarty/smarty": "^5.9"
+  },
+  "autoload": {
+    "psr-4": { "App\\": "src/" }
+  }
+}
