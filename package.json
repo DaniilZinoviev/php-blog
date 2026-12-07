@@ -1,0 +1,20 @@
+{
+  "name": "php-blog",
+  "private": "true",
+  "version": "1.0.0",
+  "description": "Блог на чистом PHP без фреймворков с шаблонизатором Smarty",
+  "scripts": {
+    "sass:build": "sass ./scss/app.scss ./public/assets/css/app.css --no-source-map",
+    "sass:watch": "sass ./scss/app.scss ./public/assets/css/app.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DaniilZinoviev/php-blog.git"
+  },
+  "keywords": [],
+  "author": "DaniilZinoviev<danzino21@gmail.com>",
+  "homepage": "https://github.com/DaniilZinoviev/php-blog#readme",
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}

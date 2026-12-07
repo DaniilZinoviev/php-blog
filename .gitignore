@@ -161,3 +161,4 @@ vite.config.ts.timestamp-*
 vendor/
 cache/
 templates_c/
+.css.map

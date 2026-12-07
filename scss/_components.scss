@@ -1,0 +1,138 @@
+@use "variables" as *;
+
+.grid {
+  display: grid;
+  gap: $gap;
+  grid-template-columns: 1fr;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: $radius;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  &__img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  &__body {
+    padding: 1rem;
+    flex: 1;
+  }
+  &__title {
+    font-size: 1.1rem;
+    margin: 0 0 0.5rem;
+  }
+  &__desc {
+    color: $muted;
+    font-size: 0.95rem;
+    margin: 0 0 0.75rem;
+  }
+  &__meta {
+    color: $muted;
+    font-size: 0.85rem;
+  }
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.55rem 1.1rem;
+  background: $primary;
+  color: #fff;
+  border-radius: $radius;
+
+  &:hover {
+    filter: brightness(0.95);
+    text-decoration: none;
+  }
+}
+
+.category-block {
+  margin-bottom: 3rem;
+
+  h2 {
+    font-size: 1.5rem;
+  }
+  > p {
+    color: $muted;
+    margin: 0 0 1rem;
+  }
+}
+
+.sort {
+  margin: 1rem 0;
+  color: $muted;
+
+  a {
+    margin: 0 0.25rem;
+  }
+  a.active {
+    color: $text;
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+.pagination {
+  display: flex;
+  gap: 0.4rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+
+  a,
+  span {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid $border;
+    border-radius: $radius;
+    background: #fff;
+    color: $text;
+  }
+
+  .current {
+    background: $primary;
+    color: #fff;
+    border-color: $primary;
+  }
+}
+
+.article {
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+
+  h1 {
+    font-size: 1.8rem;
+  }
+  .lead {
+    color: $muted;
+    font-size: 1.05rem;
+  }
+  .content {
+    margin-top: 1rem;
+  }
+
+  .content img {
+    margin: 1rem 0;
+    border-radius: $radius;
+  }
+  .content h2,
+  .content h3 {
+    margin-top: 1.5rem;
+  }
+}
+
+.related {
+  margin-top: 2rem;
+}

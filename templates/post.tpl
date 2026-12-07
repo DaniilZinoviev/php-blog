@@ -1,46 +1,32 @@
-<!doctype html>
-<html lang="ru">
+{extends file="partials/layout.tpl"}
 
-<head>
-  <meta charset="utf-8">
-  <title>{$title}</title>
-</head>
+{block name=content}
+  <p><a href="/">На главную</a></p>
 
-<body>
+  <article class="article">
+    <h2>{$post.name}</h2>
+    <small class="card__meta">
+      Опубликовано {$post.published_at|date_format:"%d.%m.%Y"} в {$post.published_at|date_format:"%H:%m"} · 👁
+      {$post.views}
+    </small>
 
-  <main>
-    <h1>{$title}</h1>
-    <hr />
+    {if $post.image}
+      <img src="{$post.image}" alt="{$post.name}">
+    {/if}
 
-    <article>
-      <h2>{$post.name}</h2>
+    <p class="lead">{$post.description}</p>
 
-      {if $post.image}
-        <p>
-          <img src="{$post.image}" />
-        </p>
-      {/if}
-      <p>{$post.description}</p>
-      <p>{$post.content|raw}</p>
-      <p>Просмотров: {$post.views}</p>
-      <p>Опубликовано {$post.published_at|date_format:"%d.%m.%Y"} в {$post.published_at|date_format:"%H:%m"}</p>
-    </article>
+    <div class="content">{$post.content|raw}</div>
+  </article>
 
-    <hr />
-    <div>
-      <h3>Похожие статьи</h4>
-
-      {if $related|count === 0}
-        <p>Похожих статей не найдено</p>
-      {/if}
-
-      {foreach $related as $relatedPost}
-        <h4>{$relatedPost.name}</h6>
-
-        <p>{$relatedPost.description}</p>
-      {/foreach}
-    </div>
-  </main>
-</body>
-
-</html>
+  {if $related}
+    <section class="related">
+      <h2>Похожие статьи</h2>
+      <div class="grid">
+        {foreach $related as $post}
+          {include file="partials/card.tpl" post=$post}
+        {/foreach}
+      </div>
+    </section>
+  {/if}
+{/block}

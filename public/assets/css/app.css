@@ -1,0 +1,167 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #f7f7f8;
+  color: #1f2328;
+  line-height: 1.5;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card__img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.card__body {
+  padding: 1rem;
+  flex: 1;
+}
+.card__title {
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+}
+.card__desc {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin: 0 0 0.75rem;
+}
+.card__meta {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.55rem 1.1rem;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 8px;
+}
+.btn:hover {
+  filter: brightness(0.95);
+  text-decoration: none;
+}
+
+.category-block {
+  margin-bottom: 3rem;
+}
+.category-block h2 {
+  font-size: 1.5rem;
+}
+.category-block > p {
+  color: #6b7280;
+  margin: 0 0 1rem;
+}
+
+.sort {
+  margin: 1rem 0;
+  color: #6b7280;
+}
+.sort a {
+  margin: 0 0.25rem;
+}
+.sort a.active {
+  color: #1f2328;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pagination {
+  display: flex;
+  gap: 0.4rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+.pagination a,
+.pagination span {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f2328;
+}
+.pagination .current {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+.article {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+.article h1 {
+  font-size: 1.8rem;
+}
+.article .lead {
+  color: #6b7280;
+  font-size: 1.05rem;
+}
+.article .content {
+  margin-top: 1rem;
+}
+.article .content img {
+  margin: 1rem 0;
+  border-radius: 8px;
+}
+.article .content h2,
+.article .content h3 {
+  margin-top: 1.5rem;
+}
+
+.related {
+  margin-top: 2rem;
+}

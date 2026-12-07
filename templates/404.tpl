@@ -1,30 +1,17 @@
-<!doctype html>
-<html lang="ru">
+{extends file="partials/layout.tpl"}
 
-<head>
-  <meta charset="utf-8">
-  <title>{$title}</title>
-</head>
+{block name=content}
 
-<body>
+  <h2>404 ошибка</h2>
 
-  <main>
-    <h1>{$title}</h1>
-    <hr />
+  {if $message}
+    <p>{$message}</p>
+  {else}
+    <p>Такой страницы не существует</p>
+  {/if}
 
-    <h2>404 ошибка</h2>
+  <p>
+    <a href="/">Вернуться на главную</a>
+  </p>
 
-    {if $message}
-      <p>{$message}</p>
-    {else}
-      <p>Такой страницы не существует</p>
-    {/if}
-
-    <p>
-      <a href="/">Вернуться на главную</a>
-    </p>
-
-  </main>
-</body>
-
-</html>
+{/block}

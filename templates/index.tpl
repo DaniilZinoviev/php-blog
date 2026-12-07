@@ -1,42 +1,26 @@
-<!doctype html>
-<html lang="ru">
+{extends file="partials/layout.tpl"}
 
-<head>
-  <meta charset="utf-8">
-  <title>{$title}</title>
-</head>
+{block name=content}
+  <h1>{$blogName}</h1>
 
-<body>
+  <br />
 
-  <main>
-    <h1>{$title}</h1>
-    <hr />
+  {foreach $blocks as $block}
+    <section class="category-block">
+      <h2>{$block.category.name}</h2>
+      {if $block.category.description}
+        <p>{$block.category.description}</p>
+      {/if}
 
-    {if $blocks|count === 0}
-      <p>Блог пока ещё не имеет категорий</p>
-    {/if}
-
-    {foreach $blocks as $block}
-      <h2>#{$block.category.name}</h2>
-
-      <div>
-        <a href="./category/{$block.category.slug}">Все статьи</a>
-      </div>
-
-      <div>
+      <div class="grid">
         {foreach $block.posts as $post}
-          <article>
-            <h3>
-            <a href="/post/{$post.slug}">{$post.name}</a>
-            </h3>
-
-            <p>{$post.description}</p>
-          </article>
+          {include file="partials/card.tpl" post=$post}
         {/foreach}
       </div>
 
-    {/foreach}
-  </main>
-</body>
-
-</html>
+      <a class="btn" href="/category/{$block.category.slug}">Все статьи</a>
+    </section>
+  {foreachelse}
+    <p>Пока нет статей.</p>
+  {/foreach}
+{/block}

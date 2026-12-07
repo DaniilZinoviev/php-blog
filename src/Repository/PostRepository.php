@@ -96,7 +96,7 @@ class PostRepository
   public function related(int $postId, int $limit = 3): array
   {
     $pdo = Database::pdo();
-    $stmt = $pdo->prepare("SELECT p.post_id, p.name, p.slug, p.description, p.image, p.views
+    $stmt = $pdo->prepare("SELECT p.post_id, p.name, p.slug, p.description, p.image, p.views, p.published_at
       FROM posts p
       JOIN post_category pc ON p.post_id = pc.post_id
       WHERE pc.category_id IN (

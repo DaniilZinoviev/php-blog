@@ -19,6 +19,9 @@ class View
     $smarty->setCacheDir('../cache');
     $smarty->setEscapeHtml(true);
     $this->smarty = $smarty;
+
+    // Название блога по умолчанию
+    $this->smarty->assign('blogName', $_ENV['APP_BLOG_NAME']);
   }
 
   public function render(string $templateFile, array $templateVars)
