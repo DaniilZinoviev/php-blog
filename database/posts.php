@@ -36,4 +36,40 @@ return [
     'categories'  => ['tech'],
     'published_at' => '2026-11-17 12:00:00'
   ],
+  [
+    'name'       => 'Оптимизация SQL-запросов',
+    'slug'        => 'sql-optimisation',
+    'image'       => null,
+    'description' => 'Как правильно оптимизировать SQL-запросы, чтобы избежать ошибки N+1',
+    'content'     => '<p>Для этого не следует в цикле...</p>',
+    'categories'  => ['tech'],
+    'published_at' => '2026-11-4 12:00:00'
+  ],
+  [
+    'name'       => 'Реализация пагинации',
+    'slug'        => 'pagination',
+    'image'       => null,
+    'description' => 'Реализация пагинации',
+    'content'     => '<p>Для этого не следует в цикле...</p>',
+    'categories'  => ['tech'],
+    'published_at' => '2026-10-1 12:00:00'
+  ],
+  [
+    'name'       => 'React или Vue',
+    'slug'        => 'react-or-vue',
+    'image'       => null,
+    'description' => 'Реализация пагинации',
+    'content'     => '<p>Для этого не следует в цикле...</p>',
+    'categories'  => ['tech'],
+    'published_at' => '2026-10-21 12:00:00'
+  ],
+  [
+    'name'       => 'PHP или Node.js',
+    'slug'        => 'php-or-nodejs',
+    'image'       => null,
+    'description' => 'Обзор разницы между подходами',
+    'content'     => '<p>Для этого не следует в цикле...</p>',
+    'categories'  => ['tech'],
+    'published_at' => '2026-10-22 12:00:00'
+  ],
 ];
