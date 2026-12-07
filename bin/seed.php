@@ -19,6 +19,12 @@ try {
 }
 
 try {
+  $pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
+  $pdo->exec('TRUNCATE post_category');
+  $pdo->exec('TRUNCATE posts');
+  $pdo->exec('TRUNCATE categories');
+  $pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
+
   $pdo->beginTransaction();
   $map = insertCategories($pdo, $categories);
   insertPosts($pdo, $posts, $map);
