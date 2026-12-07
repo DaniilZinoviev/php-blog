@@ -15,18 +15,19 @@
       <h2>#{$block.category.name}</h2>
 
       <div>
-        {foreach $block.posts as $post}
-        <article>
-          <h3>{$post.name}</h3>
-
-          <p>{$post.description}</p>
-        </article>
-        {/foreach}
+        <a href="./category/{$block.category.slug}">Все статьи</a>
       </div>
 
       <div>
-        <button>Все статьи</button>
+        {foreach $block.posts as $post}
+          <article>
+            <h3>{$post.name}</h3>
+
+            <p>{$post.description}</p>
+          </article>
+        {/foreach}
       </div>
+
     {/foreach}
   </main>
 </body>
