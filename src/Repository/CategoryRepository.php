@@ -34,6 +34,6 @@ class CategoryRepository
     $stmt = $pdo->prepare("SELECT * FROM categories WHERE slug = :slug LIMIT 1");
     $stmt->execute([':slug' => $slug]);
     $category = $stmt->fetch();
-    return $category ?? null;
+    return $category ?: null;
   }
 }

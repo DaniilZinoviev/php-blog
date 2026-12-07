@@ -68,7 +68,7 @@ return [
     'slug'        => 'php-or-nodejs',
     'image'       => null,
     'description' => 'Обзор разницы между подходами',
-    'content'     => '<p>Для этого не следует в цикле...</p>',
+    'content'     => '<p>Для этого не следует в цикле <b>делать запросы</b> <script>alert("XSS атака")</script> на связанные сущности</p> <p>Следует использовать JOIN, либо SQL-подзапрос, либо WHERE ... IN</p>',
     'categories'  => ['tech'],
     'published_at' => '2026-10-22 12:00:00'
   ],

@@ -71,4 +71,48 @@ class PostRepository
     $count = $stmt->fetchColumn();
     return (int) $count;
   }
+
+  public function findBySlug(string $slug): array | null
+  {
+    $pdo = Database::pdo();
+    $stmt = $pdo->prepare("SELECT * FROM posts WHERE slug = :slug LIMIT 1");
+    $stmt->execute([':slug' => $slug]);
+    $post = $stmt->fetch();
+    return $post ?: null;
+  }
+
+  /**
+   * Увеличение количества просмотров статьи на 1
+   */
+  public function incrementViews(int $postId)
+  {
+    $pdo = Database::pdo();
+    $pdo->prepare("UPDATE posts SET views = views + 1 WHERE post_id = ?")->execute([$postId]);
+  }
+
+  /**
+   * Получение похожих постов - принадлежащих той же категории
+   */
+  public function related(int $postId, int $limit = 3): array
+  {
+    $pdo = Database::pdo();
+    $stmt = $pdo->prepare("SELECT p.post_id, p.name, p.slug, p.description, p.image, p.views
+      FROM posts p
+      JOIN post_category pc ON p.post_id = pc.post_id
+      WHERE pc.category_id IN (
+        SELECT category_id
+        FROM post_category
+        WHERE post_id = :postIdForSubquery
+      )
+      AND pc.post_id != :postId
+      LIMIT :lim
+    ");
+    $stmt->execute([
+      ':postIdForSubquery' => $postId,
+      ':postId' => $postId,
+      ':lim' => $limit
+    ]);
+    $posts = $stmt->fetchAll();
+    return $posts;
+  }
 }
